@@ -8,6 +8,8 @@ A [nix-darwin](https://github.com/LnL7/nix-darwin) module that allows you to dec
 - 🔄 Automatically checks if browser is already set to avoid unnecessary popups
 - 📦 Includes the `defaultbrowser` CLI tool
 - ⚡ Runs efficiently via launchd user agents
+- 🔒 Safe validation and shell escaping to prevent injection attacks
+- 📋 Clear feedback and logging on browser changes
 
 ## Usage
 
@@ -19,12 +21,12 @@ Add this flake as an input to your `flake.nix`:
 {
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
-    nix-darwin.url = "github:LnL7/nix-darwin";
+    darwin.url = "github:LnL7/nix-darwin";
     default-browser.url = "github:szympajka/nix-browser";
   };
 
-  outputs = { self, nixpkgs, nix-darwin, default-browser, ... }: {
-    darwinConfigurations."your-hostname" = nix-darwin.lib.darwinSystem {
+  outputs = { self, nixpkgs, darwin, default-browser, ... }: {
+    darwinConfigurations."your-hostname" = darwin.lib.darwinSystem {
       modules = [
         default-browser.darwinModules.default-browser
         ./configuration.nix
@@ -82,6 +84,30 @@ Common browser identifiers:
 
 - nix-darwin
 
+## Development
+
+### Updating Dependencies
+
+To update the flake dependencies to their latest versions:
+
+```bash
+nix flake update
+```
+
+This will update:
+- nixpkgs (NixOS/nixpkgs)
+- nix-darwin (LnL7/nix-darwin)  
+- flake-utils (numtide/flake-utils)
+- systems (nix-systems/default)
+
+### Testing
+
+To test the module without applying it to your system:
+
+```bash
+nix flake check
+```
+
 ## License
 
 This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
@@ -89,3 +115,8 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 ## Contributing
 
 Contributions are welcome! Please feel free to submit a Pull Request.
+
+## Acknowledgments
+
+- Uses the [`defaultbrowser`](https://github.com/laevatech/defaultbrowser) CLI tool by laevatech
+- Built for the [nix-darwin](https://github.com/LnL7/nix-darwin) ecosystem
